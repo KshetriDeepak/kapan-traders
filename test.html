@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2z/xEsYKXrLK7NV4dqxJSLnXtxYsS+LAd6DtqizpHSo='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TEST: Order ahead, Kapan Traders</title>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HySkGqXiogv4uQP8hb0/TfulxnSMVNbUpHsrW1YiysM='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TEST: Order ahead, Kapan Traders</title>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 :root{--g:#0b6e4f;--gd:#084b37;--tint:#e4f1ec;--ink:#13211c;--soft:#54635c;--line:#c9d3ce;--edge:#7d8d85;--bad:#b42318}
@@ -20,7 +20,7 @@ button{font:inherit;font-weight:650;cursor:pointer;border:0;border-radius:12px;t
 .pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .pick label:has(:checked){border-color:var(--g);background:var(--tint);color:var(--gd);box-shadow:inset 0 0 0 1px var(--g)}.pick label:has(:focus-visible){outline:3px solid #17607a;outline-offset:2px}
 #later{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#later label.f{margin:0 0 6px}
-.item{display:flex;gap:8px;margin-bottom:10px;align-items:center}.item>input{flex:1;min-width:0}
+.item{display:flex;gap:8px;margin-bottom:10px;align-items:center}.cell{position:relative;flex:1;min-width:0}.cell input{padding-right:42px;text-overflow:ellipsis}.x{position:absolute;right:0;top:0;width:42px;height:50px;background:none;color:var(--soft);font-size:17px;line-height:1}.x:active{color:var(--bad)}
 .qty{display:flex;align-items:center;flex:none;background:var(--tint);border-radius:12px}.qty button{width:44px;height:50px;background:none;color:var(--gd);font-size:23px;line-height:1}.qty output{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 #add{width:100%;min-height:48px;background:#fff;color:var(--g);border:1.5px dashed #6fa892}
 #say{color:var(--bad);font-weight:600;font-size:16px;margin:8px 0 14px}#say:empty{display:none}
@@ -54,11 +54,14 @@ const $=i=>document.getElementById(i),val=n=>document.querySelector(`[name=${n}]
 // Days and times are the shop's (Nepal, UTC+5:45), wherever the phone is
 const NPT=345*60000,npt=ms=>new Date(ms+NPT).toISOString(),clock=t=>{const [h,m]=t.split(":").map(Number);return `${h%12||12}:${String(m).padStart(2,"0")} ${h<12?"AM":"PM"}`;};
 // One line per item: a name and how many
-function row(focus){const d=document.createElement("div"),i=document.createElement("input"),q=document.createElement("div"),o=document.createElement("output"),n=$("list").children.length+1,set=v=>{o.value=Math.max(1,Math.min(99,v));};
- d.className="item";q.className="qty";i.maxLength=60;i.placeholder=n===1?"Wai Wai":n===2?"Sugar 1 kg":"Item";i.setAttribute("aria-label","Item "+n);i.enterKeyHint="next";set(1);
- for(const [t,l,k] of [["−","Fewer",-1],["+","More",1]]){const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-label",l+" of item "+n);b.onclick=()=>set(+o.value+k);q.append(b);}
- q.insertBefore(o,q.lastChild);i.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();const x=d.nextElementSibling;x?x.querySelector("input").focus():i.value.trim()&&row(true);}};
- d.append(i,q);$("list").append(d);$("add").hidden=$("list").children.length>=20;if(focus)i.focus();}
+function row(focus){if($("list").children.length>=20)return;const d=document.createElement("div"),c=document.createElement("div"),i=document.createElement("input"),x=document.createElement("button"),q=document.createElement("div"),o=document.createElement("output"),set=v=>{o.value=Math.max(1,Math.min(99,v));};
+ d.className="item";c.className="cell";q.className="qty";x.className="x";x.type="button";x.textContent="✕";i.maxLength=60;i.enterKeyHint="next";set(1);
+ for(const [t,k] of [["−",-1],["+",1]]){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>set(+o.value+k);q.append(b);}
+ q.insertBefore(o,q.lastChild);i.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();const n=d.nextElementSibling;n?n.querySelector("input").focus():i.value.trim()&&row(true);}};
+ x.onclick=()=>{const n=d.nextElementSibling||d.previousElementSibling;if(!n)return;d.remove();clear();number();const f=n.querySelector(".x");(f.hidden?$("add"):f).focus();};
+ c.append(i,x);d.append(c,q);$("list").append(d);number();if(focus)i.focus();}
+// Names each line after its place. The last line left cannot be removed
+function number(){const l=[...$("list").children];l.forEach((d,k)=>{const i=d.querySelector("input"),[x,less,more]=d.querySelectorAll("button"),n=k+1;i.placeholder=["Wai Wai","Sugar 1 kg"][k]||"Item";i.setAttribute("aria-label","Item "+n);x.hidden=l.length<2;x.setAttribute("aria-label","Remove item "+n);x.title="Remove";less.setAttribute("aria-label","Fewer of item "+n);more.setAttribute("aria-label","More of item "+n);});$("add").hidden=l.length>=20;}
 const order=()=>[...$("list").children].map(d=>[tidy(d.querySelector("input").value),d.querySelector("output").value]).filter(x=>x[0]).map(x=>`${x[1]} x ${x[0]}`).join("\n");
 $("add").onclick=()=>row(true);
 const wanted=()=>Date.parse(`${$("day").value}T${$("time").value||"x"}:00Z`)-NPT;
