@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yt+2Mqxx42aVZcaCqRWU7zZOGal43vg+4SvULdmBPGQ='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order ahead, Kapan Traders</title>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VvjRr+6UJb8iU1742R1hzx9SRvaF8isOOMPAisCQyB8='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order ahead, Kapan Traders</title>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 :root{--g:#0b6e4f;--gd:#084b37;--tint:#e4f1ec;--ink:#13211c;--soft:#54635c;--line:#c9d3ce;--edge:#7d8d85;--bad:#b42318}
@@ -37,19 +37,18 @@ ol{list-style:none;margin:0;padding:0;counter-reset:n}li{counter-increment:n;pos
 <section class="card"><h2 id="wh">What would you like?<i>के चाहियो?</i></h2><div id="list" role="group" aria-labelledby="wh"></div><button id="add" type="button">+ Add another item</button></section>
 <fieldset class="card"><legend>When will you come?<i>कहिले आउनुहुन्छ?</i></legend><div class="pick"><label><input type="radio" name="when" value="now" checked>As soon as it is ready<i>तयार हुनेबित्तिकै</i></label><label><input type="radio" name="when" value="later">At a set time<i>समय रोज्ने</i></label></div>
 <div id="later" hidden><div><label class="f" for="day">Day</label><select id="day"></select></div><div><label class="f" for="time">Time</label><input id="time" type="time"></div></div></fieldset>
-<section class="card"><h2>Your details<i>तपाईंको विवरण</i></h2><label class="f" for="name">Name<i>नाम</i></label><input id="name" autocomplete="name" maxlength="60"><label class="f" for="phone">Phone number<i>फोन नम्बर</i></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="98XXXXXXXX">
-<label class="f" for="note">Note, if any<i>थप कुरा</i></label><input id="note" maxlength="150"></section>
+<section class="card"><h2>Your details<i>तपाईंको विवरण</i></h2><label class="f" for="name">Name<i>नाम</i></label><input id="name" autocomplete="name" maxlength="60"><label class="f" for="note">Note, if any<i>थप कुरा</i></label><input id="note" maxlength="150"></section>
 <p id="say" role="alert"></p>
 <div class="bar"><button id="send" class="go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg>Send order on WhatsApp</button><p>Then press send in WhatsApp</p></div></form></main></div>
 <div id="done" hidden><header><div><b>Kapan Traders</b><h1 id="head" tabindex="-1">Now press send in WhatsApp</h1><p>Your order counts only after you press send.<br>अब ह्वाट्सएपमा पठाउनुहोस्।</p></div></header>
 <main><section class="card"><p id="num"></p><p id="name2"></p><p id="when2"></p><p id="what"></p></section>
-<section class="card"><h2>What happens next</h2><ol><li>Press send in WhatsApp<i>ह्वाट्सएपमा पठाउनुहोस्</i></li><li>We call to confirm. The shop then sends you a QR in the same chat<i>पसलले ह्वाट्सएपमा QR पठाउँछ</i></li><li>Show the QR when you come. It works one time<i>आउँदा त्यही QR देखाउनुहोस्</i></li></ol></section>
+<section class="card"><h2>What happens next</h2><ol><li>Press send in WhatsApp<i>ह्वाट्सएपमा पठाउनुहोस्</i></li><li>The shop confirms on WhatsApp. The shop then sends you a QR in the same chat<i>पसलले ह्वाट्सएपमा QR पठाउँछ</i></li><li>Show the QR when you come. It works one time<i>आउँदा त्यही QR देखाउनुहोस्</i></li></ol></section>
 <button id="new" class="plain" type="button">Make a new order</button><div class="bar"><button id="again" class="go" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg>Open WhatsApp again</button></div></main></div>
 <script>
 "use strict";
 // The shop's WhatsApp number, with country code and digits only, for example 977 followed by the mobile number. Empty = the customer picks the chat.
 let SHOP_WHATSAPP="9779860868521";
-const $=i=>document.getElementById(i),val=n=>document.querySelector(`[name=${n}]:checked`).value,tidy=t=>t.replace(/\s+/g," ").trim(),one=i=>tidy($(i).value),digits=t=>t.replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
+const $=i=>document.getElementById(i),val=n=>document.querySelector(`[name=${n}]:checked`).value,tidy=t=>t.replace(/\s+/g," ").trim(),one=i=>tidy($(i).value);
 
 // Days and times are the shop's (Nepal, UTC+5:45), wherever the phone is
 const NPT=345*60000,npt=ms=>new Date(ms+NPT).toISOString(),clock=t=>{const [h,m]=t.split(":").map(Number);return `${h%12||12}:${String(m).padStart(2,"0")} ${h<12?"AM":"PM"}`;};
@@ -62,7 +61,7 @@ function row(focus){const d=document.createElement("div"),i=document.createEleme
 const order=()=>[...$("list").children].map(d=>[tidy(d.querySelector("input").value),d.querySelector("output").value]).filter(x=>x[0]).map(x=>`${x[1]} x ${x[0]}`).join("\n");
 $("add").onclick=()=>row(true);
 const wanted=()=>Date.parse(`${$("day").value}T${$("time").value||"x"}:00Z`)-NPT;
-function fresh(){const me=[$("name").value,$("phone").value];$("f").reset();[$("name").value,$("phone").value]=me;$("list").textContent="";row();row();$("day").textContent="";for(let i=0;i<8;i++){const d=npt(Date.now()+i*864e5).slice(0,10),o=document.createElement("option");o.value=d;o.textContent=i===0?"Today":i===1?"Tomorrow":new Date(d+"T00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});$("day").append(o);}
+function fresh(){const me=$("name").value;$("f").reset();$("name").value=me;$("list").textContent="";row();row();$("day").textContent="";for(let i=0;i<8;i++){const d=npt(Date.now()+i*864e5).slice(0,10),o=document.createElement("option");o.value=d;o.textContent=i===0?"Today":i===1?"Tomorrow":new Date(d+"T00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});$("day").append(o);}
  const t=npt(Math.ceil((Date.now()+36e5)/18e5)*18e5);$("day").value=t.slice(0,10);$("time").value=t.slice(11,16);$("later").hidden=true;clear();}   // starts at about an hour from now
 const clear=()=>{$("say").textContent="";document.querySelectorAll(".bad").forEach(e=>{e.classList.remove("bad");e.removeAttribute("aria-invalid");});};
 $("f").oninput=()=>{clear();$("later").hidden=val("when")!=="later";};
@@ -72,12 +71,12 @@ function show(o,sent){$("f0").hidden=true;$("done").hidden=false;$("num").textCo
 let last=null;
 const keep=o=>{last=o;try{o?localStorage.setItem("pickup",JSON.stringify(o)):localStorage.removeItem("pickup");}catch(e){}};
 const send=o=>{window.lastOrder=o;if(!/[?&]test\b/.test(location.search))location.href=o.url;};
-$("f").onsubmit=e=>{e.preventDefault();const late=val("when")==="later",miss=late&&!(wanted()>Date.now())?["time","Choose a time that has not passed yet. अर्को समय रोज्नुहोस्।"]:!order()?["list","Write what you would like to order. के चाहियो लेख्नुहोस्।"]:!one("name")?["name","Write your name. आफ्नो नाम लेख्नुहोस्।"]:digits(one("phone")).replace(/\D/g,"").length<7?["phone","Write a phone number the shop can call. फोन नम्बर लेख्नुहोस्।"]:null;
+$("f").onsubmit=e=>{e.preventDefault();const late=val("when")==="later",miss=late&&!(wanted()>Date.now())?["time","Choose a time that has not passed yet. अर्को समय रोज्नुहोस्।"]:!order()?["list","Write what you would like to order. के चाहियो लेख्नुहोस्।"]:!one("name")?["name","Write your name. आफ्नो नाम लेख्नुहोस्।"]:null;
  clear();if(miss){const e=miss[0]==="list"?$("list").querySelector("input"):$(miss[0]);(miss[0]==="list"?$("list"):miss[0]==="time"?$("later"):e).after($("say"));$("say").textContent=miss[1];e.classList.add("bad");e.setAttribute("aria-invalid","true");e.focus({preventScroll:true});e.scrollIntoView({block:"center"});return;}
  const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",day=$("day").selectedOptions[0].textContent;
- const o={id:"KT-"+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>c[b%32]).join(""),name:one("name"),phone:digits(one("phone")),note:one("note"),items:order(),
+ const o={id:"KT-"+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>c[b%32]).join(""),name:one("name"),note:one("note"),items:order(),
   when:late?`${$("day").value} ${$("time").value} (${day}, ${clock($("time").value)})`:"As soon as possible",shown:late?`Coming ${day==="Today"||day==="Tomorrow"?day.toLowerCase():"on "+day} at ${clock($("time").value)}`:"Coming as soon as it is ready",until:(late?wanted():Date.now())+2*864e5};
- o.text=[`Kapan Traders order ${o.id}`,`When: ${o.when}`,`Name: ${o.name}`,`Phone: ${o.phone}`,"Items:",o.items,...(o.note?[`Note: ${o.note}`]:[])].join("\n");o.url=`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(o.text)}`;
+ o.text=[`Kapan Traders order ${o.id}`,`When: ${o.when}`,`Name: ${o.name}`,"Items:",o.items,...(o.note?[`Note: ${o.note}`]:[])].join("\n");o.url=`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(o.text)}`;
  keep(o);show(o,true);send(o);};
 $("again").onclick=()=>send(last);
 $("new").onclick=()=>{$("done").hidden=true;$("f0").hidden=false;fresh();scrollTo(0,0);};
