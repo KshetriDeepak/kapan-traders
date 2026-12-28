@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x2mg1ieuOJatiXMv+g3kFnC/GIfbRx60XOqxQJdlGWQ='; style-src 'unsafe-inline'; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kapan Traders, order ahead</title><meta name="theme-color" content="#084b37">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2IpRJxGeifnaDKIWaSxkRsunQa3/AMTg5L1RlStdZY0='; style-src 'unsafe-inline'; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kapan Traders, order ahead</title><meta name="theme-color" content="#084b37">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 :root{color-scheme:light;--g:#0b6e4f;--gd:#084b37;--tint:#e4f1ec;--ink:#13211c;--soft:#54635c;--line:#c9d3ce;--edge:#7d8d85;--bad:#b42318}
@@ -38,7 +38,7 @@ button{font:inherit;font-weight:650;cursor:pointer;border:0;border-radius:12px;t
 .txt{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}.txt h3{font-size:16.5px;line-height:1.25;margin:0;text-wrap:balance}.txt h3+span{color:var(--soft);font-size:14.5px;line-height:1.4}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.opts button{flex:1 1 auto;min-width:38px;min-height:40px;padding:0 5px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;border-radius:10px;white-space:nowrap}.opts [aria-pressed=true]{background:var(--tint);color:var(--gd);box-shadow:inset 0 0 0 2px var(--g)}.opts button{position:relative}.opts .has::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--g);border:2px solid #fff}
 .cost{margin:auto 0 0;padding:9px 0 8px;font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}.cost i{margin-left:5px;font-size:14.5px}
-.rem{margin:0 0 9px}.rem button{width:100%;min-height:40px;padding:0;background:none;color:var(--g);font-size:15px;text-align:left}.rem input{min-height:44px;padding:8px 10px;font-size:16px;border-radius:10px;background:#fffbea;border-color:#b8a25a}.rem input::placeholder{color:#6d6547;-webkit-text-fill-color:#6d6547}.line .rem{grid-column:1/-1;margin:-6px 0 0}.line .rem button{padding-left:64px}
+.rem{margin:0 0 9px}.rem button{width:100%;min-height:40px;padding:0;background:none;color:var(--g);font-size:15px;text-align:left}.rem input{min-height:44px;padding:8px 10px;font-size:16px;border-radius:10px;background:#fffbea;border-color:#b8a25a}.line .rem{grid-column:1/-1;margin:-6px 0 0}.line .rem button{padding-left:64px}
 .put{width:100%;min-height:46px;background:var(--tint);color:var(--gd)}.put:active{background:#cfe6dc}
 .qty{display:flex;align-items:center;justify-content:space-between;flex:none;background:var(--g);color:#fff;border-radius:12px}.qty button{width:46px;height:46px;background:none;color:inherit;font-size:24px;line-height:1}.qty output{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .hop>svg{animation:hop .38s cubic-bezier(.3,1.5,.5,1)}@keyframes hop{0%{transform:none}40%{transform:translateY(-13px) rotate(-4deg)}100%{transform:none}}
@@ -214,7 +214,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==u
 const save=()=>{try{localStorage.setItem("basket",JSON.stringify([...cart].map(([k,q])=>[k,q,said(k)])));}catch(e){}};
 // A comment on one item, such as "green packet". A button until it is wanted, then a box that stays while it has words
 function remark(d,k,label,enter){const now=k+"\n"+said(k);if(d.now===now||d.contains(document.activeElement)&&d.k===k)return;d.now=now;d.k=k;d.textContent="";
- const box=()=>{const i=el("input");i.maxLength=60;i.value=said(k);i.placeholder="e.g. green packet";i.enterKeyHint="done";i.autocomplete="off";i.setAttribute("aria-label","Comment for "+label);
+ const box=()=>{const i=el("input");i.maxLength=60;i.value=said(k);i.enterKeyHint="done";i.autocomplete="off";i.setAttribute("aria-label","Comment for "+label);
    i.oninput=e=>{e.stopPropagation();clear();notes.set(k,i.value);d.now=k+"\n"+said(k);save();};i.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();i.blur();enter?.();}};
    i.onblur=()=>{if(!said(k)){notes.delete(k);d.now="";remark(d,k,label,enter);}};d.textContent="";d.append(i);return i;};
  if(said(k))return box();const b=el("button","","+ Add a comment");b.setAttribute("aria-label","Add a comment for "+label);b.onclick=()=>box().focus();d.append(b);}
