@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2IpRJxGeifnaDKIWaSxkRsunQa3/AMTg5L1RlStdZY0='; style-src 'unsafe-inline'; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kapan Traders, order ahead</title><meta name="theme-color" content="#084b37">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Wl2QYjt+Vcl+vsRO75BM9YuJm3l3NuaJ44Ewk4OnLg4='; style-src 'unsafe-inline'; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kapan Traders, order ahead</title><meta name="theme-color" content="#084b37">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 :root{color-scheme:light;--g:#0b6e4f;--gd:#084b37;--tint:#e4f1ec;--ink:#13211c;--soft:#54635c;--line:#c9d3ce;--edge:#7d8d85;--bad:#b42318}
@@ -28,6 +28,7 @@ button{font:inherit;font-weight:650;cursor:pointer;border:0;border-radius:12px;t
 #awning{height:26px;background:radial-gradient(circle at 50% 0,var(--c) 0 19.500px,#0b2a1f26 20px 21px,#0000 22px) 0 0/80px 26px,radial-gradient(circle at 50% 0,#fff 0 19.500px,#0b2a1f26 20px 21px,#0000 22px) 40px 0/80px 26px;--c:#0b6e4f;margin-bottom:-1px}
 #awtop{height:16px;background:repeating-linear-gradient(90deg,#fff 0 20px,#0b6e4f 20px 60px,#fff 60px 80px)}
 #shop main{max-width:920px;margin-top:0}
+#lastbar{display:flex;align-items:center;margin:14px 0 0;background:#fff;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}#lastbar button{background:none;color:var(--soft);min-height:44px;font-size:15px;font-weight:500}#see{flex:1;min-width:0;text-align:left;padding:0 0 0 14px;white-space:nowrap}#lastbar b{color:var(--ink)}#forget{width:46px}
 #cats{position:sticky;top:0;z-index:5;background:#f1f5f3;display:flex;gap:8px;overflow-x:auto;padding:12px 14px;margin:0 -14px;scrollbar-width:none}#cats::-webkit-scrollbar{display:none}
 #cats button{flex:none;min-height:44px;padding:0 16px;background:#fff;color:var(--ink);border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);font-size:16px}#cats [aria-current]{background:var(--gd);color:#fff;box-shadow:none}
 .shelf{scroll-margin-top:66px;margin:0 0 26px}.shelf h2{font-size:22px;letter-spacing:-.01em;margin:8px 0 12px}
@@ -73,7 +74,7 @@ ol{list-style:none;margin:0;padding:0;counter-reset:n}li{counter-increment:n;pos
 :focus-visible{outline:3px solid #17607a;outline-offset:2px}
 </style></head><body>
 <div id="shop"><header><div><p id="open"></p><h1>Kapan Traders</h1><p>Order now, collect it packed.<br>पहिले नै अर्डर गर्नुहोस्।</p><div id="seek"><input id="find" type="search" placeholder="Search: sugar, चिनी, daal" aria-label="Search items" autocomplete="off" enterkeyhint="search"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#54635c" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5l5 5"/></svg></div></div><div id="awtop" style="max-width:none"></div></header><div id="awning" aria-hidden="true"></div>
-<main><nav id="cats" aria-label="Shelves"></nav><div id="shelves"></div><div id="none" hidden><p>We do not have that on the list.<br>यो सामान सूचीमा छैन।</p><button type="button" id="all">Show everything</button></div></main>
+<main><div id="lastbar" hidden><button type="button" id="see">Last order <b id="lastid"></b> ›</button><button type="button" id="forget" aria-label="Hide the last order">✕</button></div><nav id="cats" aria-label="Shelves"></nav><div id="shelves"></div><div id="none" hidden><p>We do not have that on the list.<br>यो सामान सूचीमा छैन।</p><button type="button" id="all">Show everything</button></div></main>
 <div id="basket" class="bar off"><button type="button" class="go" id="view"><span id="count" class="sr" aria-live="polite"></span><span id="tally" aria-hidden="true"><span id="bag"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h22l-2.4 11.2a2 2 0 0 1-2 1.6H7.4a2 2 0 0 1-2-1.6zM8.5 11l4-7.5M19.5 11l-4-7.5M10.5 15.5v4M14 15.5v4M17.5 15.5v4"/></svg><b id="many"></b></span><b id="amount"></b></span><span>View order <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button></div></div>
 <div id="f0" hidden><header><div><button type="button" id="back">‹ Back to the shop</button><h1 id="fh" tabindex="-1">Your order</h1><p>Check it, then send it on WhatsApp.<br>हेर्नुहोस् अनि ह्वाट्सएपमा पठाउनुहोस्।</p></div></header>
 <main><form id="f" novalidate>
@@ -211,7 +212,7 @@ let SHOP=stock(LIST),GOODS=SHOP.goods,raw=JSON.stringify(LIST),cart=new Map(),no
 const key4=(g,z)=>g.id+"|"+z.size,part=k=>{const [id,size]=k.split("|"),g=GOODS.get(id),z=g&&!g.out&&g.sizes.find(z=>z.size===size);return z?{g,n:z.n,price:z.price,size:z.size,label:g.en+(z.size?` (${z.size.replace(/\s*\((.*)\)/,", $1")})`:"")}:null;};
 const lines=()=>[...cart].map(([k,q])=>({k,q,...part(k)})),sum=()=>lines().reduce((t,l)=>t+l.q*l.price,0),said=k=>text(notes.get(k),60),order=()=>lines().map(l=>`${l.q} x ${l.label}${said(l.k)?" - "+said(l.k):""}`).join("\n");
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;if(t==="button")e.type="button";return e;};
-const save=()=>{try{localStorage.setItem("basket",JSON.stringify([...cart].map(([k,q])=>[k,q,said(k)])));}catch(e){}};
+const save=()=>{try{localStorage.setItem("basket",JSON.stringify({at:Date.now(),items:[...cart].map(([k,q])=>[k,q,said(k)])}));}catch(e){}};
 // A comment on one item, such as "green packet". A button until it is wanted, then a box that stays while it has words
 function remark(d,k,label,enter){const now=k+"\n"+said(k);if(d.now===now||d.contains(document.activeElement)&&d.k===k)return;d.now=now;d.k=k;d.textContent="";
  const box=()=>{const i=el("input");i.maxLength=60;i.value=said(k);i.enterKeyHint="done";i.autocomplete="off";i.setAttribute("aria-label","Comment for "+label);
@@ -271,7 +272,7 @@ const spy=()=>{const s=[...document.querySelectorAll(".shelf")].filter(x=>x.getB
 const page=()=>!$("done").hidden?"done":!$("f0").hidden?"bill":"shop";let shelfAt=0;
 function view(p){document.querySelectorAll(".fly").forEach(f=>f.remove());if(page()==="shop")shelfAt=scrollY;$("shop").hidden=p!=="shop";$("f0").hidden=p!=="bill";$("done").hidden=p!=="done";scrollTo({top:p==="shop"?shelfAt:0,behavior:"instant"});if(p==="bill")$("fh").focus({preventScroll:true});}
 function go(p,back){if(back&&history.state==="bill")history.back();else{if(p==="bill")history.pushState("bill","");view(p);}}
-history.scrollRestoration="manual";addEventListener("popstate",()=>{if(page()==="done")return;view(history.state==="bill"&&cart.size?"bill":"shop");});
+history.scrollRestoration="manual";addEventListener("popstate",()=>{if(page()==="done"&&!peek)return;peek=false;view(history.state==="bill"&&cart.size?"bill":"shop");});
 $("view").onclick=()=>{refresh();go("bill");};$("back").onclick=$("more").onclick=()=>go("shop",true);
 const status=()=>{const h=+npt(Date.now()).slice(11,13),on=h>=OPEN&&h<CLOSE;$("open").className=on?"":"shut";$("open").textContent=on?"Open now, until 10 PM":h<OPEN?"Closed now, opens at 6 AM":"Closed now, opens at 6 AM tomorrow";};
 const wanted=()=>Date.parse(`${$("day").value}T${$("time").value||"x"}:00Z`)-NPT;
@@ -284,9 +285,12 @@ function fresh(){const me=$("name").value;$("f").reset();$("name").value=me;pain
 const clear=()=>{$("say").textContent="";document.querySelectorAll(".bad").forEach(e=>{e.classList.remove("bad");e.removeAttribute("aria-invalid");});};
 $("f").oninput=()=>{clear();$("later").hidden=val("when")!=="later";};
 
-function show(o,sent){view("done");$("num").textContent=o.id;$("name2").textContent=o.name;$("when2").textContent=o.shown;$("what").textContent=o.items;$("due").textContent=o.total?"Total "+rs(o.total):"";
+function show(o,sent){doneAt=Date.now();view("done");$("num").textContent=o.id;$("name2").textContent=o.name;$("when2").textContent=o.shown;$("what").textContent=o.items;$("due").textContent=o.total?"Total "+rs(o.total):"";
  $("head").textContent=sent?"Now press send in WhatsApp":"Your last order";scrollTo(0,0);$("head").focus({preventScroll:true});}
-let last=null;
+let last=null,peek=false,doneAt=0;
+// The page always opens on the shop. The last order is one small line there, for a customer who still needs it
+function lastLine(){if(last&&!(last.until>Date.now()))keep(null);$("lastbar").hidden=!last;if(last)$("lastid").textContent=last.id;}
+function start(){peek=false;fresh();shelfAt=0;view("shop");lastLine();}
 const keep=o=>{last=o;try{o?localStorage.setItem("pickup",JSON.stringify(o)):localStorage.removeItem("pickup");}catch(e){}};
 const send=o=>{window.lastOrder=o;if(!/[?&]test\b/.test(location.search))location.href=o.url;};
 $("f").onsubmit=e=>{e.preventDefault();if(!cart.size)return go("shop",true);const late=val("when")==="later",miss=late&&!(wanted()>Date.now())?["time","Choose a time that has not passed yet. अर्को समय रोज्नुहोस्।"]:order().length>1400?["note","The comments are too long. Please shorten them. टिप्पणी छोटो बनाउनुहोस्।"]:!one("name")?["name","Write your name. आफ्नो नाम लेख्नुहोस्।"]:null;
@@ -299,8 +303,10 @@ $("f").onsubmit=e=>{e.preventDefault();if(!cart.size)return go("shop",true);cons
  // shown first, so the emptied basket does not go back to the shop while WhatsApp opens
  keep(o);show(o,true);cart.clear();notes.clear();$("news").textContent="";try{localStorage.removeItem("basket");}catch(e){}paint();history.replaceState("","");send(o);};
 $("again").onclick=()=>send(last);
-$("new").onclick=()=>{fresh();shelfAt=0;view("shop");};
+$("new").onclick=start;$("forget").onclick=()=>{keep(null);lastLine();};$("see").onclick=()=>{history.pushState("last","");show(last,false);peek=true;};
+// A page left open on an old order starts afresh when the customer comes back to it later
+const stale=()=>{if(!document.hidden&&page()==="done"&&Date.now()-doneAt>10*6e4)start();};document.addEventListener("visibilitychange",stale);addEventListener("pageshow",stale);
 try{const p=JSON.parse(localStorage.getItem("prices"));if(PRICES&&p&&Date.now()-p.at<7*864e5)restock(p.rows);}catch(e){}
-try{for(const [k,q,n] of JSON.parse(localStorage.getItem("basket"))||[])if(part(k)&&q>0){cart.set(k,Math.min(MOST,Math.floor(q)));if(n)notes.set(k,n);}}catch(e){}
-if(history.state==="bill")history.replaceState("","");build();fresh();spy();refresh();try{const o=JSON.parse(localStorage.getItem("pickup"));if(o&&o.until>Date.now()){last=o;show(o,false);}else keep(null);}catch(e){}
+try{const b=JSON.parse(localStorage.getItem("basket"));if(b&&Date.now()-b.at<12*36e5)for(const [k,q,n] of b.items)if(part(k)&&q>0){cart.set(k,Math.min(MOST,Math.floor(q)));if(n)notes.set(k,n);}}catch(e){}
+if(history.state==="bill")history.replaceState("","");build();fresh();spy();refresh();try{const o=JSON.parse(localStorage.getItem("pickup"));if(o&&o.until>Date.now()){last=o;lastLine();}else keep(null);}catch(e){}
 </script></body></html>
